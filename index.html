@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10281f" />
+    <title>Saldo — Persönliche Finanzplanung</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Saldo Startseite"><span class="brand-mark">S</span><span>saldo</span></a>
+        <div class="month-picker"><button id="previousMonth" aria-label="Vorheriger Monat">‹</button><span id="monthLabel"></span><button id="nextMonth" aria-label="Nächster Monat">›</button></div>
+        <button class="profile-button" id="editProfile">Profil bearbeiten <span id="profileInitial">M</span></button>
+      </header>
+
+      <section class="welcome-row">
+        <div><p class="eyebrow">DEIN FINANZÜBERBLICK</p><h1>Guten Morgen, <span id="userName">Marie</span>.</h1><p class="subtle" id="monthlyMessage">So steht es um deinen Monat.</p></div>
+        <button class="primary-button" id="openExpense"><span>+</span> Ausgabe hinzufügen</button>
+      </section>
+
+      <section class="balance-card" aria-labelledby="balanceTitle">
+        <div class="balance-main"><p id="balanceTitle">Verfügbar diesen Monat</p><strong id="availableBalance">0,00&nbsp;€</strong><span id="balanceHint">nach Fixkosten und Ausgaben</span></div>
+        <div class="balance-stat"><span>Einnahmen</span><strong id="incomeValue">0,00&nbsp;€</strong></div>
+        <div class="balance-stat"><span>Ausgaben</span><strong id="expenseValue">0,00&nbsp;€</strong></div>
+        <div class="balance-meter"><div id="meterFill"></div></div>
+        <p class="meter-label" id="meterLabel">0 % deines Budgets verwendet</p>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel spending-panel"><div class="panel-heading"><div><p class="eyebrow">AUSGABEN NACH KATEGORIE</p><h2>Dein Budget im Blick</h2></div><button class="text-button" id="openBudget">Budget anpassen</button></div><div class="category-list" id="categoryList"></div></article>
+        <article class="panel recent-panel"><div class="panel-heading"><div><p class="eyebrow">LETZTE BEWEGUNGEN</p><h2>Aktuelle Ausgaben</h2></div><button class="text-button" id="openExpense">Alle anzeigen</button></div><div class="transaction-list" id="transactionList"></div><p class="empty-state" id="emptyTransactions">Noch keine variablen Ausgaben. Starte mit deiner ersten Buchung.</p></article>
+      </section>
+      <section class="insight" id="insight"><span>✦</span><p><strong>Dein Monatsimpuls</strong><br />Lege ein klares Budget pro Kategorie fest, damit kleine Ausgaben sichtbar bleiben.</p></section>
+    </main>
+
+    <dialog id="profileDialog"><form method="dialog" class="modal" id="profileForm"><button class="close" value="cancel" aria-label="Schließen">×</button><p class="eyebrow">WILLKOMMEN BEI SALDO</p><h2>Deine finanzielle Basis</h2><p class="subtle">Diese Angaben bleiben nur auf diesem Gerät gespeichert.</p><label>Name<input name="name" required placeholder="z. B. Marie" /></label><label>Monatliches Nettoeinkommen (€)<input name="income" type="number" min="0" step="0.01" required placeholder="3000" /></label><label>Monatliche Fixkosten (€)<input name="fixedCosts" type="number" min="0" step="0.01" required placeholder="1100" /></label><button class="primary-button full" value="default">Planung starten</button></form></dialog>
+    <dialog id="expenseDialog"><form method="dialog" class="modal" id="expenseForm"><button class="close" value="cancel" aria-label="Schließen">×</button><p class="eyebrow">NEUE AUSGABE</p><h2>Was hast du ausgegeben?</h2><label>Bezeichnung<input name="title" required placeholder="z. B. Wocheneinkauf" /></label><div class="form-grid"><label>Betrag (€)<input name="amount" type="number" min="0.01" step="0.01" required placeholder="0,00" /></label><label>Kategorie<select name="category"><option>Lebensmittel</option><option>Mobilität</option><option>Freizeit</option><option>Gesundheit</option><option>Sonstiges</option></select></label></div><label>Datum<input name="date" type="date" required /></label><button class="primary-button full" value="default">Ausgabe speichern</button></form></dialog>
+    <dialog id="budgetDialog"><form method="dialog" class="modal" id="budgetForm"><button class="close" value="cancel" aria-label="Schließen">×</button><p class="eyebrow">MONATLICHES BUDGET</p><h2>Kategorie-Limits festlegen</h2><p class="subtle">Die Limits helfen dir, deine Ausgaben einzuordnen.</p><div id="budgetFields"></div><button class="primary-button full" value="default">Budgets speichern</button></form></dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
